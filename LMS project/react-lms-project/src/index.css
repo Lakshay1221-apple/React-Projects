@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* 
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slide {
+  display: flex;
+  width: max-content;
+  animation: slide 20s linear infinite;
+} */
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes slide-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-slide-slow {
+  animation: slide 35s linear infinite;
+}
+
+.animate-slide-reverse {
+  animation: slide-reverse 30s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Hover pause effect */
+.animate-slide-slow:hover,
+.animate-slide-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Responsive animation speeds */
+@media (max-width: 768px) {
+  .animate-slide-slow {
+    animation-duration: 25s;
+  }
+  
+  .animate-slide-reverse {
+    animation-duration: 20s;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+.group:hover img {
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.15));
+}
+
+@layer base {
+  * {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Prevent horizontal scroll caused by wide decorative elements */
+html, body, #root {
+  overflow-x: hidden;
+}
+
+/* Ensure content starts below the fixed navbar on every page */
+:root {
+  --app-nav-height: 72px; /* adjust if your navbar is taller/shorter */
+}
+
+nav {
+  /* Guarantee the fixed navbar occupies the declared height */
+  min-height: var(--app-nav-height);
+}
+
+#root {
+  /* Push page content below the fixed navbar */
+  padding-top: var(--app-nav-height);
+}
+
+/* Decorative ascending semi-circle used in the Hero component */
+.hero-semicircle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -90px; /* sits up under the navbar */
+  width: 120%;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+  /* create a wide semicircular shape */
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  /* radial gradient anchored at the bottom center to create an ascending semi-circle fade */
+  background: radial-gradient(circle at 50% 100%, rgba(59,130,246,0.50) 0%, rgba(59,130,246,0.30) 30%, rgba(59,130,246,0.12) 55%, rgba(59,130,246,0.04) 75%, transparent 95%);
+  filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+  .hero-semicircle {
+    top: -60px;
+    height: 220px;
+    width: 180%;
+    filter: blur(8px);
+  }
+  :root {
+    --app-nav-height: 64px;
+  }
+}
