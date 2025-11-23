@@ -1,0 +1,129 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+nav {
+    width: 100%;
+    
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+
+.container {
+    /* page container */
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    display: block;
+    width: 56px;
+    height: auto;
+}
+
+.nav-links {
+    margin-left: auto;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links li {
+    color: #111827;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.nav-links li:hover {
+    color: #2563eb;
+    background: rgba(37,99,235,0.06);
+}
+
+@media (max-width: 640px) {
+    .container { padding: 0 12px; }
+    .logo-img { width: 44px; }
+    .nav-inner { gap: 12px; height: 56px; }
+    .nav-links ul { gap: 12px; }
+    .nav-links li { padding: 6px 8px; font-size: 14px; }
+}
+
+html, body, #root {
+        width: 100%;
+        min-height: 100%;
+}
+
+
+body {
+     overflow-x: hidden;
+}
+
+
+img {
+     max-width: 100%;
+     height: auto;
+     display: block;
+}
+
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    color: #ffffff;
+    background: linear-gradient(90deg,#375bd0 0%,#1e40af 100%);
+    border: none;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(30,64,175,0.18), inset 0 -2px 0 rgba(0,0,0,0.08);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(30,64,175,0.22), inset 0 -2px 0 rgba(0,0,0,0.06);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(30,64,175,0.18);
+}
+
+.login-btn:focus-visible {
+    outline: 3px solid rgba(59,130,246,0.25);
+    outline-offset: 3px;
+}

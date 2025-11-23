@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  display: flex;
+  width: 100%;
+}
+
+/* theme variables (used by components). Toggle by adding/removing the `dark` class on <html> */
+:root {
+  --bg: #ffffff;
+  --text: #0f1720;
+  --muted: #6b7280;
+  --card: #f5f7fa;
+  --sidebar-bg: #f0f4f9;
+  --user-bubble: #d7efff;
+  --bot-bubble: #ffffff;
+}
+
+.dark {
+  --bg: #071027;
+  --text: #e6eef8;
+  --muted: #9ca3af;
+  --card: #0f1724;
+  --sidebar-bg: #061226;
+  --user-bubble: #0f1724;
+  --bot-bubble: #071025;
+}
+
+/* App layout: make sidebar and main sit side-by-side and stretch to viewport height */
+.app {
+  display: flex;
+  height: 100vh;
+  /* use full viewport height */
+  width: 100%;
+  align-items: stretch;
+}
+
+html,
+body {
+  font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Ensure the document fills the viewport and prevent horizontal scrolling */
+html,
+body,
+#root {
+  height: 100vh;
+  width: 100%;
+  /* prevent any page-level scrolling */
+  overflow: hidden;
+}
+
+body {
+  /* Prevent any page-level scrolling as requested */
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}

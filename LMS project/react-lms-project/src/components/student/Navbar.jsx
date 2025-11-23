@@ -16,8 +16,9 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 sm:px-10 md:px-14 lg:px-36 border-b border-gray-300 py-4 transition-all duration-300 ${
+        // keep a subtle translucent background + blur on the course list page
         isCourseListPage
-          ? "bg-white shadow-sm"
+          ? "bg-white/75 backdrop-blur-md shadow-sm"
           : "bg-transparent backdrop-blur-md"
       }`}
     >
